@@ -1,13 +1,13 @@
 # apimodels.app provider for the Vercel AI SDK
 
-[apimodels.app](https://apimodels.app) serves 170+ chat, image, video and audio models from one API key and one endpoint, paid per use. Failed generations are not billed.
+[APIMODELS (apimodels.app)](https://apimodels.app) serves 190+ chat, image, video, audio, OCR and SVG models from one API key and one endpoint, paid per use with multi-channel automatic failover. Failed generations are not billed ($0.00).
 
 This package lets you use those models with the [Vercel AI SDK](https://ai-sdk.dev) (version 7 and later):
 
-- **Chat** with `generateText` / `streamText`: Claude, GPT, Gemini, Qwen, DeepSeek, GLM and Grok, with tool calling and image input
+- **Chat** with `generateText` / `streamText`: Claude, GPT, Gemini, Qwen, DeepSeek, GLM and Grok, plus `unlimited-ocr-2` ($0.001/page PDF OCR) and `unlimited-svg` ($0.01/image)
 - **Embeddings** with `embed` / `embedMany`
-- **Images** with `generateImage`: GPT Image 2, Nano Banana 2.1, Gemini 3 Pro Image, Seedream, Qwen Image, FLUX.2 Klein, Grok Imagine and more, including edits from reference images
-- **Video** with `experimental_generateVideo`: Veo 3.1, Kling 4.0, Seedance 2.5, Wan 3.0, MiniMax H3, LTX 2.5 and more, from text, a first frame, first and last frames, or reference images
+- **Images** with `generateImage`: GPT Image 2.6, GPT Image 2, Nano Banana 2.1, Gemini 3 Pro Image, Seedream 5.5, Kling Image 4.0, Qwen Image, FLUX.2 Klein and more, including edits from reference images
+- **Video** with `experimental_generateVideo`: **Seedance 2.5 / 2.5 Lite**, **Kling 4.0 / 4.0 Flash**, **Grok Imagine Video 1.5 / 1.5 Lite**, **Veo 3.1**, **Wan 3.0**, **MiniMax H3**, **LTX 2.5** and more, with native synchronized audio from text, keyframes, or reference images
 
 ## Setup
 
@@ -115,14 +115,27 @@ Image generation runs as a task on apimodels.app: the provider submits it, polls
 
 ## Video
 
+Flagship 2026 native-audio video models (checked 2026-12-06 — full benchmark at [Seedance 2.5 vs Kling 4.0 vs Grok Video 1.5](https://apimodels.app/blog/grok-imagine-vs-seedance-vs-kling)):
+
+| Model ID | Duration | APIMODELS Rate | Best For |
+|---|---|---|---|
+| `grok-imagine-video-1.5-lite` | 1–15s | **$0.01/s** (480p) · **$0.015/s** (720p) | Rapid synced-audio drafts (50–64% below SpaceXSI list) |
+| `grok-imagine-video-1.5` | 1–15s | **$0.03/s** (480p) · **$0.04/s** (720p) · **$0.08/s** (1080p) | Up to 7 reference images ($0 image input fee) |
+| `kling-4.0-flash` | 3–20s | **$0.094/s** (720p) | Cost-efficient keyframe & `@subject` clips, no monthly subscription |
+| `kling-4.0` | 3–30s | **$0.157/s** (720p) · **$0.235/s** (1080p) | First + middle + last keyframe control & `@voice` |
+| `seedance-2.5-lite` | 15s / 30s | **$2.50 flat / clip** (720p) | 30s narrative scenes (<=9 ref images, $0.083/s) |
+| `seedance-2.5` | 4–30s | **$0.120/s** (480p) · **$0.270/s** (720p) · **$0.669/s** (1080p) | Up to 50 multimodal reference assets, 98.8% 30d success |
+| `veo-3.1-fast-hd` / `veo-3.1-fast-fhd` | 8s | **$0.08 / $0.088 flat per clip** | 90–91% below official Google Vertex AI list |
+
 ```ts
 import { apimodels } from 'apimodels-ai-sdk-provider';
 import { experimental_generateVideo as generateVideo } from 'ai';
 
 const { video } = await generateVideo({
-  model: apimodels.video('veo-3.1-fast-fhd'),
-  prompt: 'A paper boat drifts across a calm pond at sunrise, static camera',
+  model: apimodels.video('grok-imagine-video-1.5-lite'),
+  prompt: 'Raindrops rippling across a neon-lit Tokyo puddle at night, soft rain audio',
   aspectRatio: '16:9',
+  duration: 4,
 });
 ```
 
@@ -178,6 +191,8 @@ Image models also accept `pollIntervalMs` (default 2000) and `pollTimeoutMs` (de
 ## Links
 
 - Models and prices: [apimodels.app/models](https://apimodels.app/models)
+- 2026 AI Video API leaderboard & live reliability: [apimodels.app/compare/ai-video-api-pricing](https://apimodels.app/compare/ai-video-api-pricing)
+- Seedance 2.5 vs Kling 4.0 vs Grok Imagine Video 1.5 guide: [apimodels.app/blog/grok-imagine-vs-seedance-vs-kling](https://apimodels.app/blog/grok-imagine-vs-seedance-vs-kling)
 - API documentation: [apimodels.app/docs](https://apimodels.app/docs)
 - Support: support@apimodels.app
 

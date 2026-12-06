@@ -1,7 +1,7 @@
 {
   "name": "apimodels-ai-sdk-provider",
-  "version": "0.2.0",
-  "description": "apimodels.app provider for the Vercel AI SDK: chat, embedding, image and video models (Claude, GPT, Gemini, Qwen, DeepSeek, GPT Image, Nano Banana, Seedream, Veo, Kling, Seedance) with one API key.",
+  "version": "0.2.1",
+  "description": "APIMODELS (apimodels.app) provider for the Vercel AI SDK: 190+ chat, embedding, image and video models (Seedance 2.5, Kling 4.0, Grok Imagine Video 1.5, Veo 3.1, GPT Image 2.6, Nano Banana 2.1, Claude, GPT, Gemini) with one API key.",
   "type": "module",
   "license": "MIT",
   "author": "apimodels.app <support@apimodels.app>",
@@ -52,9 +52,12 @@
     "nano-banana",
     "veo",
     "kling",
-    "seedance"
+    "kling-4.0",
+    "seedance",
+    "seedance-2.5",
+    "grok-video"
   ],
-  "homepage": "https://github.com/apimodels/ai-sdk-provider#readme",
+  "homepage": "https://apimodels.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/apimodels/ai-sdk-provider.git"

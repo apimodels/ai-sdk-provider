@@ -50,17 +50,22 @@ export type ApimodelsImageModelId =
   | (string & {});
 
 export type ApimodelsVideoModelId =
-  | 'veo-3.1-fast-fhd'
-  | 'veo-3.1'
+  | 'grok-imagine-video-1.5-lite'
+  | 'grok-imagine-video-1.5'
   | 'kling-4.0'
   | 'kling-4.0-flash'
   | 'seedance-2.5'
+  | 'seedance-2.5-flash'
   | 'seedance-2.5-lite'
   | 'seedance-2.0'
   | 'seedance-2.0-fast'
+  | 'veo-3.1-fast-hd'
+  | 'veo-3.1-fast-fhd'
+  | 'veo-3.1'
   | 'wan-3.0-video'
   | 'minimax-h3'
   | 'minimax-h3-lite'
-  | 'grok-imagine-video-1.5'
+  | 'ltx-2.5-fast'
+  | 'ltx-2.5-pro'
   | 'ltx-2.3'
   | (string & {});
