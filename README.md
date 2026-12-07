@@ -7,7 +7,7 @@ This package lets you use those models with the [Vercel AI SDK](https://ai-sdk.d
 - **Chat** with `generateText` / `streamText`: Claude, GPT, Gemini, Qwen, DeepSeek, GLM and Grok, plus `unlimited-ocr-2` ($0.001/page PDF OCR) and `unlimited-svg` ($0.01/image)
 - **Embeddings** with `embed` / `embedMany`
 - **Images** with `generateImage`: GPT Image 2.6, GPT Image 2, Nano Banana 2.1, Gemini 3 Pro Image, Seedream 5.5, Kling Image 4.0, Qwen Image, FLUX.2 Klein and more, including edits from reference images
-- **Video** with `experimental_generateVideo`: **Seedance 2.5 / 2.5 Lite**, **Kling 4.0 / 4.0 Flash**, **Grok Imagine Video 1.5 / 1.5 Lite**, **Veo 3.1**, **Wan 3.0**, **MiniMax H3**, **LTX 2.5** and more, with native synchronized audio from text, keyframes, or reference images
+- **Video** with `experimental_generateVideo`: **HappyWan / Wan 4.0 (`happywan` & `happywan-prime`, 2–45s single-pass audio & 70 refs)**, **Seedance 2.5 / 2.5 Lite**, **Kling 4.0 / 4.0 Flash**, **Grok Imagine Video 1.5 / 1.5 Lite**, **Veo 3.1**, **Wan 3.0**, **MiniMax H3**, **LTX 2.5** and more, with native synchronized audio from text, keyframes, or reference images
 
 ## Setup
 
@@ -115,10 +115,12 @@ Image generation runs as a task on apimodels.app: the provider submits it, polls
 
 ## Video
 
-Flagship 2026 native-audio video models (checked 2026-12-06 — full benchmark at [Seedance 2.5 vs Kling 4.0 vs Grok Video 1.5](https://apimodels.app/blog/grok-imagine-vs-seedance-vs-kling)):
+Flagship 2026 native-audio video models (checked 2026-12-08 — full benchmarks at [HappyWan vs Seedance 2.5](https://apimodels.app/happywan-vs-seedance-2-5) and [HappyWan Usage & Prompting Guide](https://apimodels.app/happywan-guide)):
 
 | Model ID | Duration | APIMODELS Rate | Best For |
 |---|---|---|---|
+| `happywan` | **2–45s** | **$0.0625/s** (480P) · **$0.125/s** (720P) · **$0.25/s** (1080P) | Alibaba Wan 4.0 GA: 45s single-pass native audio, Last-Frame-Only, 70 refs & 1080P video edit |
+| `happywan-prime` | **2–45s** | **$0.0971 / $0.20 / $0.40/s** out (ref video in: **$0.0583 / $0.12 / $0.24/s**) | High-speed priority queue & discounted input reference video billing |
 | `grok-imagine-video-1.5-lite` | 1–15s | **$0.01/s** (480p) · **$0.015/s** (720p) | Rapid synced-audio drafts (50–64% below SpaceXSI list) |
 | `grok-imagine-video-1.5` | 1–15s | **$0.03/s** (480p) · **$0.04/s** (720p) · **$0.08/s** (1080p) | Up to 7 reference images ($0 image input fee) |
 | `kling-4.0-flash` | 3–20s | **$0.094/s** (720p) | Cost-efficient keyframe & `@subject` clips, no monthly subscription |
@@ -191,6 +193,7 @@ Image models also accept `pollIntervalMs` (default 2000) and `pollTimeoutMs` (de
 ## Links
 
 - Models and prices: [apimodels.app/models](https://apimodels.app/models)
+- HappyWan (Wan 4.0) 45s Video API & Prompting Guide: [apimodels.app/docs/happywan](https://apimodels.app/docs/happywan) · [apimodels.app/happywan-guide](https://apimodels.app/happywan-guide)
 - 2026 AI Video API leaderboard & live reliability: [apimodels.app/compare/ai-video-api-pricing](https://apimodels.app/compare/ai-video-api-pricing)
 - Seedance 2.5 vs Kling 4.0 vs Grok Imagine Video 1.5 guide: [apimodels.app/blog/grok-imagine-vs-seedance-vs-kling](https://apimodels.app/blog/grok-imagine-vs-seedance-vs-kling)
 - API documentation: [apimodels.app/docs](https://apimodels.app/docs)

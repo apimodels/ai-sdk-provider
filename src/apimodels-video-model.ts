@@ -47,9 +47,11 @@ const FIRST_FRAME_AS_IMAGE = new Set([
  * Compared after normalizing "4-0" to "4.0", so alias spellings (kling-4-0, seedance-2-0-fast) match too.
  */
 const FIRST_FRAME_AS_URL = new Set([
+  'happywan', 'happywan-prime', 'happywan-preview',
   'seedance-2.0', 'seedance-2.0-fast', 'seedance-2.0-mini', 'seedance-2.5', 'seedance-2.5-lite', 'seedance-2.5-flash',
   'dreamina-seedance-2.0', 'dreamina-seedance-2.0-fast', 'dreamina-seedance-2.0-mini',
-  'wan-3.0-video', 'kling-4.0', 'kling-4.0-flash', 'ltx-2.5-fast', 'ltx-2.5-pro', 'muse-video', 'gemini-omni-1.2-flash',
+  'wan-3.0-video', 'wan-3.0-spicy', 'kling-4.0', 'kling-4.0-flash', 'kling-3.0-turbo',
+  'ltx-2.5-fast', 'ltx-2.5-pro', 'muse-video', 'magi-2', 'gemini-omni-1.1-flash', 'gemini-omni-1.2-flash',
   'flux-3-max', 'wan-2.2-i2v-spicy', 'wan-2.7-i2v-spicy', 'minimax-h3-max-turbo', 'minimax-h3-rh-enhanced',
 ]);
 

@@ -50,6 +50,8 @@ export type ApimodelsImageModelId =
   | (string & {});
 
 export type ApimodelsVideoModelId =
+  | 'happywan'
+  | 'happywan-prime'
   | 'grok-imagine-video-1.5-lite'
   | 'grok-imagine-video-1.5'
   | 'kling-4.0'
