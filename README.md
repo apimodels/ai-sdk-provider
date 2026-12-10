@@ -84,7 +84,7 @@ Flagship 2026 image & design models (benchmarks at [Nano Banana 3 6-Test Review]
 
 | Model ID | Resolution | APIMODELS Rate | Key Capabilities |
 |---|---|---|---|
-| `nano-banana-3` | `0.5K` / `1K` / `2K` / `4K` / `8K` (`10880px`) | **$0.02** (`0.5K`/`1K`) · **$0.03** (`2K`) · **$0.06** (`4K`) · **$0.10** (`8K`) | 60–70% below official list; native 4-channel RGBA PNG (`background: 'transparent'`), 3–6 layer split (`layers: true`), `mask_url` inpainting & editable layered SVG (`output_format: 'svg'`, `$0.18`) |
+| `nano-banana-3` | `0.5K` / `1K` / `2K` / `4K` / `8K` (`10880px`) | **$0.02** (`0.5K`/`1K`) · **$0.03** (`2K`) · **$0.06** (`4K`) · **$0.10** (`8K`) | 40.5%–70.6% below official list; native 4-channel RGBA PNG (`background: 'transparent'`), 3–6 layer split (`layers`), `mask_url` inpainting & editable layered SVG (`output_format: 'svg'`, token-settled from ~$0.042) |
 | `gpt-image-2` / `gpt-image-2.6-flare` | `1K`–`2K` | From **$0.02 / img** | Multi-image editing, typography & UI product shots |
 | `nano-banana-2-1` | `1K`–`4K` | From **$0.02 / img** | Rapid conversational image edits |
 
