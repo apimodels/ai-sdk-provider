@@ -248,3 +248,69 @@ test('embedding models call /v1/embeddings', async () => {
   assert.deepEqual(embedding, [0.1, 0.2]);
   assert.equal(calls[0].body.model, 'text-embedding-3-small');
 });
+
+test('Kling Motion Control, Lip Sync, Avatar & Kling 4.0 map inputReferences to exact route fields', async () => {
+  const { fetch, calls } = mockFetch([
+    [c => c.method === 'POST', () => json({ code: 200, data: { taskId: 'vid_kling' } })],
+    [c => c.method === 'GET', c =>
+      c.url.startsWith('https://r2.') ? new Response(MP4) : json({ code: 200, data: { state: 'completed', resultUrls: ['https://r2.apimodels.app/results/kling.mp4'] } })],
+  ]);
+
+  // 1. Kling Motion Control -> input_urls + video_urls (plain URL string auto-detects video by extension)
+  calls.length = 0;
+  await experimental_generateVideo({
+    model: provider(fetch).video('kling-3.0-motion-control'),
+    prompt: { image: 'https://example.com/char.jpg', text: 'studio' },
+    inputReferences: ['https://example.com/dance.mp4'],
+    providerOptions: { apimodels: { character_orientation: 'video', mode: '720p' } },
+    poll: { intervalMs: 1 },
+    download,
+  });
+  assert.deepEqual(calls[0].body.input_urls, ['https://example.com/char.jpg']);
+  assert.deepEqual(calls[0].body.video_urls, ['https://example.com/dance.mp4']);
+  assert.equal(calls[0].body.character_orientation, 'video');
+
+  // 2. Kling Lip Sync -> video_url + audio_url (both plain URL & { data, mediaType })
+  calls.length = 0;
+  await experimental_generateVideo({
+    model: provider(fetch).video('kling-lip-sync'),
+    prompt: 'dub',
+    inputReferences: [
+      'https://example.com/clip.mp4',
+      { data: 'https://example.com/voice.mp3', mediaType: 'audio/mpeg' },
+    ],
+    providerOptions: { apimodels: { face_index: 1 } },
+    poll: { intervalMs: 1 },
+    download,
+  });
+  assert.equal(calls[0].body.video_url, 'https://example.com/clip.mp4');
+  assert.equal(calls[0].body.audio_url, 'https://example.com/voice.mp3');
+  assert.equal(calls[0].body.face_index, 1);
+
+  // 3. Kling Avatar -> image_url + audio_url
+  calls.length = 0;
+  await experimental_generateVideo({
+    model: provider(fetch).video('kling-avatar'),
+    prompt: { image: 'https://example.com/face.png', text: 'nods warmly' },
+    inputReferences: [{ data: 'https://example.com/speech.mp3', mediaType: 'audio/mpeg' }],
+    poll: { intervalMs: 1 },
+    download,
+  });
+  assert.equal(calls[0].body.image_url, 'https://example.com/face.png');
+  assert.equal(calls[0].body.audio_url, 'https://example.com/speech.mp3');
+
+  // 4. Kling 4.0 -> image_urls + video_urls
+  calls.length = 0;
+  await experimental_generateVideo({
+    model: provider(fetch).video('kling-4.0'),
+    prompt: '@image_1 walks like @video_1',
+    inputReferences: [
+      'https://example.com/ref.jpg',
+      { data: 'https://example.com/move.mp4', mediaType: 'video/mp4' },
+    ],
+    poll: { intervalMs: 1 },
+    download,
+  });
+  assert.deepEqual(calls[0].body.image_urls, ['https://example.com/ref.jpg']);
+  assert.deepEqual(calls[0].body.video_urls, ['https://example.com/move.mp4']);
+});

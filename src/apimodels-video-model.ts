@@ -56,9 +56,10 @@ const FIRST_FRAME_AS_URL = new Set([
 ]);
 
 /** Which request field carries the first frame for this model. */
-export function firstFrameField(model: string, hasLastFrame: boolean): 'first_frame_url' | 'image' | 'images' | 'input_urls' {
+export function firstFrameField(model: string, hasLastFrame: boolean): 'first_frame_url' | 'image' | 'image_url' | 'images' | 'input_urls' {
   const raw = model.trim().toLowerCase();
   const id = raw.replace(/(\d)-(\d)/g, '$1.$2');
+  if (id === 'kling-avatar' || id === 'kling-ai-avatar') return 'image_url';
   if (id.endsWith('motion-control')) return 'input_urls';
   if (FIRST_FRAME_AS_URL.has(id)) return 'first_frame_url';
   // MiniMax H3 Lite: first + last frame mode takes both as *_frame_url; with one image its only mode is reference.
@@ -84,7 +85,14 @@ function mediaTypeFromUrl(url: string): string {
 }
 
 function topLevelType(file: VideoModelV4File): string | undefined {
-  return file.mediaType != null ? getTopLevelMediaType(file.mediaType) : undefined;
+  if (file.mediaType != null) return getTopLevelMediaType(file.mediaType);
+  if (file.type === 'url') {
+    const ext = file.url.toLowerCase().split(/[?#]/)[0].split('.').pop();
+    if (ext && ['mp4', 'mov', 'webm', 'mkv', 'm4v', 'avi'].includes(ext)) return 'video';
+    if (ext && ['mp3', 'wav', 'm4a', 'aac', 'ogg', 'flac', 'opus'].includes(ext)) return 'audio';
+    if (ext && ['png', 'jpg', 'jpeg', 'webp', 'gif', 'avif'].includes(ext)) return 'image';
+  }
+  return undefined;
 }
 
 export class ApimodelsVideoModel implements VideoModelV4 {
@@ -122,6 +130,11 @@ export class ApimodelsVideoModel implements VideoModelV4 {
     const firstFrame =
       options.frameImages?.find(frame => frame.frameType === 'first_frame')?.image ?? options.image;
     const lastFrame = options.frameImages?.find(frame => frame.frameType === 'last_frame')?.image;
+    const middleFrames =
+      options.frameImages?.filter(
+        frame => frame.frameType !== 'first_frame' && frame.frameType !== 'last_frame',
+      ) ?? [];
+    const normModel = model.trim().replace(/(\d)-(\d)/g, '$1.$2');
 
     const body: Record<string, unknown> = removeUndefinedEntries({
       ...extra,
@@ -154,6 +167,14 @@ export class ApimodelsVideoModel implements VideoModelV4 {
       else body[field] = url;
     }
 
+    if (middleFrames.length > 0) {
+      const urls: string[] = [];
+      for (const frame of middleFrames) {
+        urls.push(await upload(frame.image));
+      }
+      body.keyframe_urls = urls;
+    }
+
     if (lastFrame != null) {
       const url = await upload(lastFrame);
       // Seedance, MiniMax, Kling 4.0 and Muse read last_frame_url; Kling 2.x and v3.1-fast-start-end read image_tail.
@@ -162,16 +183,46 @@ export class ApimodelsVideoModel implements VideoModelV4 {
     }
 
     if (options.inputReferences?.length) {
+      const isKlingLipSync =
+        normModel === 'kling-lip-sync' ||
+        normModel === 'kling-lipsync' ||
+        normModel === 'kling-advanced-lip-sync';
+      const isKlingAvatar = normModel === 'kling-avatar' || normModel === 'kling-ai-avatar';
+      const isMotionControl = normModel.endsWith('motion-control');
+      const isKling4 =
+        normModel === 'kling-4.0' || normModel === 'kling-4.0-flash' || normModel === 'kling-v4';
+
       const byType: Record<string, string[]> = {};
       for (const reference of options.inputReferences) {
         const type = topLevelType(reference);
-        const key =
-          type === 'video'
-            ? 'reference_video_urls'
-            : type === 'audio'
-              ? 'reference_audio_urls'
-              : 'reference_image_urls';
-        (byType[key] ??= []).push(await upload(reference));
+        const url = await upload(reference);
+        if (isKlingLipSync) {
+          if (type === 'video' && body.video_url == null) body.video_url = url;
+          else if (type === 'audio' && body.audio_url == null) body.audio_url = url;
+          else (byType.reference_image_urls ??= []).push(url);
+        } else if (isKlingAvatar) {
+          if (type === 'audio' && body.audio_url == null) body.audio_url = url;
+          else if (body.image_url == null) body.image_url = url;
+        } else if (isMotionControl) {
+          if (type === 'video') (byType.video_urls ??= []).push(url);
+          else (byType.input_urls ??= []).push(url);
+        } else if (isKling4) {
+          const key =
+            type === 'video'
+              ? 'video_urls'
+              : type === 'audio'
+                ? 'reference_audio_urls'
+                : 'image_urls';
+          (byType[key] ??= []).push(url);
+        } else {
+          const key =
+            type === 'video'
+              ? 'reference_video_urls'
+              : type === 'audio'
+                ? 'reference_audio_urls'
+                : 'reference_image_urls';
+          (byType[key] ??= []).push(url);
+        }
       }
       Object.assign(body, byType);
     }

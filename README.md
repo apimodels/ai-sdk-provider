@@ -7,7 +7,7 @@ This package lets you use those models with the [Vercel AI SDK](https://ai-sdk.d
 - **Chat** with `generateText` / `streamText`: Claude, GPT, Gemini, Qwen, DeepSeek, GLM and Grok, plus `unlimited-ocr-2` ($0.001/page PDF OCR) and `unlimited-svg` ($0.01/image)
 - **Embeddings** with `embed` / `embedMany`
 - **Images** with `generateImage`: **Nano Banana 3 (`nano-banana-3`, 0.5K–8K up to 10880px, `$0.02–$0.10`, native RGBA PNG, 3–6 layer split, `mask_url` inpainting & editable SVG)**, GPT Image 2.6, GPT Image 2, Nano Banana 2.1, Gemini 3 Pro Image, Seedream 5.5, Kling Image 4.0, Qwen Image, FLUX.2 Klein and more, including edits from reference images
-- **Video** with `experimental_generateVideo`: **HappyWan / Wan 4.0 (`happywan` & `happywan-prime`, 2–45s single-pass audio & 70 refs)**, **Seedance 2.5 / 2.5 Lite**, **Kling 4.0 / 4.0 Flash**, **Grok Imagine Video 1.5 / 1.5 Lite**, **Veo 3.1**, **Wan 3.0**, **MiniMax H3**, **LTX 2.5** and more, with native synchronized audio from text, keyframes, or reference images
+- **Video** with `experimental_generateVideo`: **Full Kling Suite (`kling-4.0`, `kling-4.0-flash`, `kling-3.0-turbo`, `kling-3.0-motion-control`, `kling-motion-control`, `kling-lip-sync`, `kling-avatar`, `kling-multi-elements`)**, **HappyWan / Wan 4.0 (`happywan` & `happywan-prime`, 2–45s single-pass audio & 70 refs)**, **Seedance 2.5 / 2.5 Lite**, **Grok Imagine Video 1.5 / 1.5 Lite**, **Veo 3.1**, **Wan 3.0**, **MiniMax H3**, **LTX 2.5** and more, with native synchronized audio, multi-keyframe timelines, motion transfer, lip sync, and async `webhookUrl` (`callback_url`) support
 
 ## Setup
 
@@ -131,8 +131,11 @@ Flagship 2026 native-audio video models (checked 2026-12-08 — full benchmarks 
 | `happywan-prime` | **2–45s** | **$0.0816 / $0.168 / $0.336/s** out | High-speed priority queue & discounted input reference video billing |
 | `grok-imagine-video-1.5-lite` | 1–15s | **$0.01/s** (480p) · **$0.015/s** (720p) | Rapid synced-audio drafts (50–64% below SpaceXSI list) |
 | `grok-imagine-video-1.5` | 1–15s | **$0.03/s** (480p) · **$0.04/s** (720p) · **$0.08/s** (1080p) | Up to 7 reference images ($0 image input fee) |
-| `kling-4.0-flash` | 3–20s | **$0.094/s** (720p) | Cost-efficient keyframe & `@subject` clips, no monthly subscription |
-| `kling-4.0` | 3–30s | **$0.157/s** (720p) · **$0.235/s** (1080p) | First + middle + last keyframe control & `@voice` |
+| `kling-4.0-flash` | 3–20s | **$0.094/s** (720p) | Cost-efficient `@subject` & reference video clips, no monthly subscription |
+| `kling-4.0` | 3–30s | **$0.157/s** (720p) · **$0.235/s** (1080p) | Up to 10 keyframes (`@first_frame`..`@last_frame`), `@Subject` & `@Voice` |
+| `kling-3.0-motion-control` / `kling-motion-control` | 3–30s | **$0.06/s** (2.6 720p) · **$0.10/s** (3.0 720p) | Transfer dance, acting & gestures from reference video onto a character image |
+| `kling-lip-sync` | 2–60s | **$0.067 / 5s** (`$0.0134/s`) | Single-call multi-face dubbing & dialogue re-voicing (`face_index`, `insert_at_ms`) |
+| `kling-avatar` | 2–300s (5 min) | **$0.054/s** (720p) · **$0.11/s** (1080p) | Long-form talking presenter from 1 portrait + audio + acting prompt |
 | `seedance-2.5-lite` | 15s / 30s | **$2.50 flat / clip** (720p) | 30s narrative scenes (<=9 ref images, $0.083/s) |
 | `seedance-2.5` | 4–30s | **$0.120/s** (480p) · **$0.270/s** (720p) · **$0.669/s** (1080p) | Up to 50 multimodal reference assets, 98.8% 30d success |
 | `veo-3.1-fast-hd` / `veo-3.1-fast-fhd` | 8s | **$0.08 / $0.088 flat per clip** | 90–91% below official Google Vertex AI list |
@@ -167,6 +170,30 @@ await generateVideo({
     { image: 'https://example.com/start.png', frameType: 'first_frame' },
     { image: 'https://example.com/end.png', frameType: 'last_frame' },
   ],
+});
+
+// Kling 3.0 Motion Control (character photo + driving choreography video)
+await generateVideo({
+  model: apimodels.video('kling-3.0-motion-control'),
+  prompt: { image: 'https://example.com/character.png', text: 'Smooth studio lighting' },
+  inputReferences: ['https://example.com/dance.mp4'],
+  providerOptions: { apimodels: { mode: '720p', character_orientation: 'video' } },
+});
+
+// Kling AI Lip Sync (existing video + new speech audio)
+await generateVideo({
+  model: apimodels.video('kling-lip-sync'),
+  prompt: 'lip sync',
+  inputReferences: ['https://example.com/shot.mp4', 'https://example.com/dub-es.mp3'],
+  providerOptions: { apimodels: { face_index: 0, original_audio_volume: 0.25 } },
+});
+
+// Kling AI Avatar (1 portrait + up to 300s driving speech audio)
+await generateVideo({
+  model: apimodels.video('kling-avatar'),
+  prompt: { image: 'https://example.com/presenter.jpg', text: 'Speaks warmly, subtle head nods' },
+  inputReferences: [{ data: 'https://example.com/voiceover.mp3', mediaType: 'audio/mpeg' }],
+  providerOptions: { apimodels: { mode: 'pro' } },
 });
 ```
 
