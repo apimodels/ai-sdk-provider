@@ -31,11 +31,12 @@ export type ApimodelsEmbeddingModelId =
   | (string & {});
 
 export type ApimodelsImageModelId =
+  | 'nano-banana-3'
+  | 'nano-banana-2-1'
   | 'gpt-image-2'
   | 'gpt-image-2-lite'
   | 'gpt-image-2.6-sunburst'
   | 'gpt-image-2.6-flare'
-  | 'nano-banana-2-1'
   | 'gemini-3-pro-image'
   | 'gemini-3.1-flash-image'
   | 'doubao-seedream-5-5'

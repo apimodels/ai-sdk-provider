@@ -6,7 +6,7 @@ This package lets you use those models with the [Vercel AI SDK](https://ai-sdk.d
 
 - **Chat** with `generateText` / `streamText`: Claude, GPT, Gemini, Qwen, DeepSeek, GLM and Grok, plus `unlimited-ocr-2` ($0.001/page PDF OCR) and `unlimited-svg` ($0.01/image)
 - **Embeddings** with `embed` / `embedMany`
-- **Images** with `generateImage`: GPT Image 2.6, GPT Image 2, Nano Banana 2.1, Gemini 3 Pro Image, Seedream 5.5, Kling Image 4.0, Qwen Image, FLUX.2 Klein and more, including edits from reference images
+- **Images** with `generateImage`: **Nano Banana 3 (`nano-banana-3`, 0.5K–8K up to 10880px, `$0.02–$0.10`, native RGBA PNG, 3–6 layer split, `mask_url` inpainting & editable SVG)**, GPT Image 2.6, GPT Image 2, Nano Banana 2.1, Gemini 3 Pro Image, Seedream 5.5, Kling Image 4.0, Qwen Image, FLUX.2 Klein and more, including edits from reference images
 - **Video** with `experimental_generateVideo`: **HappyWan / Wan 4.0 (`happywan` & `happywan-prime`, 2–45s single-pass audio & 70 refs)**, **Seedance 2.5 / 2.5 Lite**, **Kling 4.0 / 4.0 Flash**, **Grok Imagine Video 1.5 / 1.5 Lite**, **Veo 3.1**, **Wan 3.0**, **MiniMax H3**, **LTX 2.5** and more, with native synchronized audio from text, keyframes, or reference images
 
 ## Setup
@@ -80,16 +80,24 @@ const { embedding } = await embed({
 
 ## Images
 
+Flagship 2026 image & design models (benchmarks at [Nano Banana 3 6-Test Review](https://apimodels.app/blog/nano-banana-3-deep-review) and [Nano Banana 3 API Pricing](https://apimodels.app/access/nano-banana-3-api-pricing)):
+
+| Model ID | Resolution | APIMODELS Rate | Key Capabilities |
+|---|---|---|---|
+| `nano-banana-3` | `0.5K` / `1K` / `2K` / `4K` / `8K` (`10880px`) | **$0.02** (`0.5K`/`1K`) · **$0.03** (`2K`) · **$0.06** (`4K`) · **$0.10** (`8K`) | 60–70% below official list; native 4-channel RGBA PNG (`background: 'transparent'`), 3–6 layer split (`layers: true`), `mask_url` inpainting & editable layered SVG (`output_format: 'svg'`, `$0.18`) |
+| `gpt-image-2` / `gpt-image-2.6-flare` | `1K`–`2K` | From **$0.02 / img** | Multi-image editing, typography & UI product shots |
+| `nano-banana-2-1` | `1K`–`4K` | From **$0.02 / img** | Rapid conversational image edits |
+
 ```ts
 import { apimodels } from 'apimodels-ai-sdk-provider';
 import { generateImage } from 'ai';
 
 const { image, providerMetadata } = await generateImage({
-  model: apimodels.image('nano-banana-2-1'),
-  prompt: 'A small orange paper boat on a calm pond at sunrise',
-  aspectRatio: '16:9',
+  model: apimodels.image('nano-banana-3'),
+  prompt: 'Isometric frosted-glass wireless earbuds case with copper accents, studio lighting',
+  aspectRatio: '1:1',
   providerOptions: {
-    apimodels: { resolution: '2K' },
+    apimodels: { resolution: '2K', background: 'transparent' },
   },
 });
 
@@ -119,8 +127,8 @@ Flagship 2026 native-audio video models (checked 2026-12-08 — full benchmarks 
 
 | Model ID | Duration | APIMODELS Rate | Best For |
 |---|---|---|---|
-| `happywan` | **2–45s** | **$0.0625/s** (480P) · **$0.125/s** (720P) · **$0.25/s** (1080P) | Alibaba Wan 4.0 GA: 45s single-pass native audio, Last-Frame-Only, 70 refs & 1080P video edit |
-| `happywan-prime` | **2–45s** | **$0.0971 / $0.20 / $0.40/s** out (ref video in: **$0.0583 / $0.12 / $0.24/s**) | High-speed priority queue & discounted input reference video billing |
+| `happywan` | **2–45s** | **$0.05/s** (480P) · **$0.10/s** (720P) · **$0.20/s** (1080P) *(10% off `$0.045/$0.09/$0.18/s` through Dec 14)* | Alibaba Wan 4.0 GA: 45s single-pass native audio, Last-Frame-Only, 70 refs & 1080P video edit |
+| `happywan-prime` | **2–45s** | **$0.0816 / $0.168 / $0.336/s** out | High-speed priority queue & discounted input reference video billing |
 | `grok-imagine-video-1.5-lite` | 1–15s | **$0.01/s** (480p) · **$0.015/s** (720p) | Rapid synced-audio drafts (50–64% below SpaceXSI list) |
 | `grok-imagine-video-1.5` | 1–15s | **$0.03/s** (480p) · **$0.04/s** (720p) · **$0.08/s** (1080p) | Up to 7 reference images ($0 image input fee) |
 | `kling-4.0-flash` | 3–20s | **$0.094/s** (720p) | Cost-efficient keyframe & `@subject` clips, no monthly subscription |
@@ -193,6 +201,7 @@ Image models also accept `pollIntervalMs` (default 2000) and `pollTimeoutMs` (de
 ## Links
 
 - Models and prices: [apimodels.app/models](https://apimodels.app/models)
+- Nano Banana 3 API, Pricing & 6-Test Benchmark: [apimodels.app/models/nano-banana-3](https://apimodels.app/models/nano-banana-3) · [apimodels.app/access/nano-banana-3-api-pricing](https://apimodels.app/access/nano-banana-3-api-pricing) · [apimodels.app/blog/nano-banana-3-deep-review](https://apimodels.app/blog/nano-banana-3-deep-review)
 - HappyWan (Wan 4.0) 45s Video API & Prompting Guide: [apimodels.app/docs/happywan](https://apimodels.app/docs/happywan) · [apimodels.app/happywan-guide](https://apimodels.app/happywan-guide)
 - 2026 AI Video API leaderboard & live reliability: [apimodels.app/compare/ai-video-api-pricing](https://apimodels.app/compare/ai-video-api-pricing)
 - Seedance 2.5 vs Kling 4.0 vs Grok Imagine Video 1.5 guide: [apimodels.app/blog/grok-imagine-vs-seedance-vs-kling](https://apimodels.app/blog/grok-imagine-vs-seedance-vs-kling)
