@@ -58,6 +58,9 @@ export type ApimodelsImageModelId =
   | (string & {});
 
 export type ApimodelsVideoModelId =
+  | 'pixverse-v7'
+  | 'pixverse-7'
+  | 'pixverse-v7.0'
   | 'kling-4.5'
   | 'kling-4.5-preview'
   | 'happywan'
