@@ -7,7 +7,7 @@ This package lets you use those models with the [Vercel AI SDK](https://ai-sdk.d
 - **Chat** with `generateText` / `streamText`: Claude, GPT, Gemini, Qwen, DeepSeek, GLM and Grok, plus `unlimited-ocr-2` ($0.001/page PDF OCR) and `unlimited-svg` ($0.01/image)
 - **Embeddings** with `embed` / `embedMany`
 - **Images** with `generateImage`: **Nano Banana 3 (`nano-banana-3`, 0.5K–8K up to 10880px, `$0.02–$0.10`, native RGBA PNG, 3–6 layer split, `mask_url` inpainting & editable SVG)**, GPT Image 2.6, GPT Image 2, Nano Banana 2.1, Gemini 3 Pro Image, Seedream 5.5, Kling Image 4.0, Qwen Image, FLUX.2 Klein and more, including edits from reference images
-- **Video** with `experimental_generateVideo`: **PixVerse V7 (`pixverse-v7` / `pixverse-7`, #1 Artificial Analysis T2V w/ Audio `Elo 1209`, 3–60s single-pass 480p–2K from `$0.043/s` w/ `0.1s` timeline steering & `$0` audio / 1–9 `@image` ref surcharge)**, **Full Kling Suite (`kling-4.5` 3–45s cinema at `$0.04165/s` 480p & `$0.16745/s` 1080p through Dec 21 — 15% below official, reg. `$0.065/s` & `$0.25/s` — w/ 14-day `draft_task_id` upgrade, `kling-4.0`, `kling-4.0-flash`, `kling-3.0-turbo`, `kling-3.0-motion-control`, `kling-motion-control`, `kling-lip-sync`, `kling-avatar`, `kling-multi-elements`)**, **HappyWan / Wan 4.0 (`happywan` & `happywan-prime`, 2–45s single-pass audio & 70 refs)**, **Seedance 2.5 / Flash**, **Wan 3.0 Spicy (`wan-3.0-spicy`, relaxed-moderation 2–30s w/ audio from `$0.06/s`)**, **Grok Imagine Video 1.5 / 1.5 Lite**, **Veo 3.1 Lite**, **MiniMax H3 / H3 Lite (`$0.01/s+`)**, **LTX 2.5** and more, with native synchronized audio, multi-keyframe timelines, motion transfer, lip sync, and async `webhookUrl` (`callback_url`) support
+- **Video** with `experimental_generateVideo`: **Full ByteDance Seedance Series (`seedance-2.6` 4–30s 720p/1080p/native 4K w/ 50 refs from `~$0.254/s`, `seedance-2.6-flash` `~$0.102/s` 720p & `~$0.207/s` 1080p — 50.6%–60.0% below EvoLink, `seedance-2.5` / `2.5-flash`, `seedance-2.0-fast` `$0.050/s` 10% below official, `seedance-2.0-mini` `$0.028/s` 20% below official w/ real-person `asset://`, and `dreamina-seedance-2-0-mini` `$0.0225/s` — `$0.11` per 5s clip inside `$0.20` free trial)**, **PixVerse V7 (`pixverse-v7` / `pixverse-7`, #1 Artificial Analysis T2V w/ Audio `Elo 1209`, 3–60s single-pass 480p–2K from `$0.043/s`)**, **Full Kling Suite (`kling-4.5` 3–45s cinema at `$0.065/s` 480p & `$0.25/s` 1080p w/ 14-day `draft_task_id` upgrade, `kling-4.0`, `kling-3.0-motion-control`, `kling-lip-sync`, `kling-avatar`)**, **HappyWan / Wan 4.0 (`happywan` & `happywan-prime`, 2–45s single-pass audio & 70 refs)**, **Muse Video 2 (`muse-video-2`, `$0.037/s`)**, **Wan 3.0 Spicy (`wan-3.0-spicy`, relaxed-moderation 2–30s w/ audio from `$0.06/s`)**, **Grok Imagine Video 1.5 / 1.5 Lite**, **Veo 3.1 Lite**, **MiniMax H3 / H3 Lite (`$0.01/s+`)**, **LTX 2.5** and more, with native synchronized audio, multi-keyframe timelines, motion transfer, lip sync, and async `webhookUrl` (`callback_url`) support
 
 ## Setup
 
@@ -123,12 +123,16 @@ Image generation runs as a task on apimodels.app: the provider submits it, polls
 
 ## Video
 
-Flagship 2026 native-audio video models (checked 2026-12-15 — full benchmarks at [Kling 4.5 vs HappyWan vs Seedance 2.5](https://apimodels.app/compare/kling-4-5-vs-happywan-vs-seedance-2-5) and [553 Kling 4.5 X Prompts](https://apimodels.app/kling-4-5-prompts)):
+Flagship 2026 native-audio video models (checked 2026-12-26 — full Seedance benchmarks at [Seedance Full Series Pricing](https://apimodels.app/access/seedance-api-pricing), [Two-Stage Mini/Fast -> 2.6 Cost Guide](https://apimodels.app/compare/seedance-2-0-mini-fast-vs-seedance-2-6), and [Seedance 2.6 vs EvoLink & Kie.ai](https://apimodels.app/compare/seedance-2-6-api-pricing)):
 
 | Model ID | Duration | APIMODELS Rate | Best For |
 |---|---|---|---|
+| `seedance-2.6` | **4–30s** (`-1`) | **~$0.254/s** (720p) · **~$0.630/s** (1080p) · **~$1.023/s** (4K) | ByteDance flagship: native 4K, up to 50 multimodal refs (30 img + 10 vid + 10 aud), video edit/extend, 18%–19% below EvoLink ([10-Tier Pricing](https://apimodels.app/compare/seedance-2-6-api-pricing)) |
+| `seedance-2.6-flash` | **4–30s** (`-1`) | **~$0.102/s** (720p) · **~$0.207/s** (1080p) | High-speed 1080p multi-shot generation & 20 multimodal refs, **50.6%–60.0% below EvoLink** ([40 Prompts](https://apimodels.app/seedance-2-6-prompts)) |
+| `seedance-2.0-mini` / `dreamina-seedance-2-0-mini` | **4–15s** | **$0.028/s** (480p, 20% below official) · Dreamina **$0.0225/s** (44% below official) | Stage-1 prompt/camera drafts (`$0.11–$0.14` per 5s clip inside `$0.20` free trial; `seedance-2.0-mini` supports real-person photos & `asset://`) |
+| `seedance-2.0-fast` | **4–15s** | **$0.050/s** (480p) · **$0.106/s** (720p) *(10% below official)* | Official Direct 720p motion iteration & real-person `asset://` character continuity ([Two-Stage Guide](https://apimodels.app/compare/seedance-2-0-mini-fast-vs-seedance-2-6)) |
 | `pixverse-v7` | **3–60s** | **$0.043/s** (480p) · **$0.085/s** (720p) · **$0.17/s** (1080p) · **$0.32/s** (2K) | #1 Artificial Analysis T2V w/ Audio (`Elo 1209`): 60s single-pass, `0.1s` `[0.0s]` cuts & 1–9 `@image` refs at `$0` surcharge ([Pricing](https://apimodels.app/access/pixverse-v7-api-pricing)) |
-| `kling-4.5` | **3–45s** (`auto`) | **$0.04165/s** (480p) · **$0.16745/s** (1080p) *through Dec 21 (`15%` below official; reg. `$0.065`/`$0.25`)* | Kuaishou Kling 4.5: 45s stereo audio, 2D/3D AI anime physics, 52k-char scripts & 14-day `draft_task_id` 1080p upgrade ([Pricing vs fal](https://apimodels.app/access/kling-4-5-api-pricing)) |
+| `kling-4.5` | **3–45s** (`auto`) | **$0.065/s** (480p) · **$0.25/s** (1080p) | Kuaishou Kling 4.5: 45s stereo audio, 2D/3D AI anime physics, 52k-char scripts & 14-day `draft_task_id` 1080p upgrade ([Pricing](https://apimodels.app/access/kling-4-5-api-pricing)) |
 | `wan-3.0-spicy` | **2–30s** | **$0.06/s** (480p) · **$0.12/s** (720p) · **$0.24/s** (1080p) | Relaxed-moderation 30s synced-audio video & automatic fallback on `CONTENT_MODERATION` ([Spicy Matrix](https://apimodels.app/access/relaxed-moderation-video-api)) |
 | `happywan` | **2–45s** | **$0.05/s** (480P) · **$0.10/s** (720P) · **$0.20/s** (1080P) | Alibaba Wan 4.0 GA: 45s single-pass native audio, Last-Frame-Only, 70 refs & 1080P video edit |
 | `happywan-prime` | **2–45s** | **$0.0816 / $0.168 / $0.336/s** out | High-speed priority queue & discounted input reference video billing |
@@ -163,6 +167,23 @@ await generateVideo({
   model: apimodels.video('kling-4.0'),
   prompt: { image: 'https://example.com/first-frame.png', text: 'The camera slowly pushes in' },
   duration: 5,
+});
+
+// Two-stage Seedance pipeline: iterate drafts on seedance-2.0-mini ($0.14 / 5s), then render final on seedance-2.6
+await generateVideo({
+  model: apimodels.video('seedance-2.0-mini'),
+  prompt: 'Handheld 35mm tracking shot through a lantern-lit alley in Kyoto at rain dusk',
+  aspectRatio: '16:9',
+  duration: 5,
+  providerOptions: { apimodels: { resolution: '480p' } },
+});
+
+await generateVideo({
+  model: apimodels.video('seedance-2.6'),
+  prompt: 'Handheld 35mm tracking shot through a lantern-lit alley in Kyoto at rain dusk',
+  aspectRatio: '16:9',
+  duration: 5,
+  providerOptions: { apimodels: { resolution: '1080p' } },
 });
 
 // First and last frame
@@ -231,6 +252,7 @@ Image models also accept `pollIntervalMs` (default 2000) and `pollTimeoutMs` (de
 ## Links
 
 - Models and prices: [apimodels.app/models](https://apimodels.app/models)
+- Seedance Series API Pricing, Two-Stage Mini/Fast -> 2.6 Guide & 40-Case Gallery: [apimodels.app/access/seedance-api-pricing](https://apimodels.app/access/seedance-api-pricing) · [apimodels.app/compare/seedance-2-0-mini-fast-vs-seedance-2-6](https://apimodels.app/compare/seedance-2-0-mini-fast-vs-seedance-2-6) · [apimodels.app/compare/seedance-2-6-api-pricing](https://apimodels.app/compare/seedance-2-6-api-pricing) · [apimodels.app/seedance-2-6-prompts](https://apimodels.app/seedance-2-6-prompts)
 - Kling 4.5 45s Video API, 553 X Prompts & 3-Way Comparison: [apimodels.app/models/kling-4.5](https://apimodels.app/models/kling-4.5) · [apimodels.app/kling-4-5-prompts](https://apimodels.app/kling-4-5-prompts) · [apimodels.app/compare/kling-4-5-vs-happywan-vs-seedance-2-5](https://apimodels.app/compare/kling-4-5-vs-happywan-vs-seedance-2-5)
 - Nano Banana 3 API, Pricing & 6-Test Benchmark: [apimodels.app/models/nano-banana-3](https://apimodels.app/models/nano-banana-3) · [apimodels.app/access/nano-banana-3-api-pricing](https://apimodels.app/access/nano-banana-3-api-pricing) · [apimodels.app/blog/nano-banana-3-deep-review](https://apimodels.app/blog/nano-banana-3-deep-review)
 - HappyWan (Wan 4.0) 45s Video API & Prompting Guide: [apimodels.app/docs/happywan](https://apimodels.app/docs/happywan) · [apimodels.app/happywan-guide](https://apimodels.app/happywan-guide)
