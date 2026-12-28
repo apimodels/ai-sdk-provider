@@ -1,5 +1,7 @@
 # apimodels.app provider for the Vercel AI SDK
 
+[![APIMODELS 30d Reliability](https://apimodels.app/api/v1/badge/overall.svg)](https://apimodels.app/reliability) [![Kling 4.5 Rate & Status](https://apimodels.app/api/v1/badge/kling-4.5.svg)](https://apimodels.app/models/kling-4.5) [![Seedance 2.0 Mini](https://apimodels.app/api/v1/badge/seedance-2.0-mini.svg)](https://apimodels.app/access/seedance-2-0-mini-fast-api) [![Nano Banana 3](https://apimodels.app/api/v1/badge/nano-banana-3.svg)](https://apimodels.app/models/nano-banana-3) [![GPT-6 Luna](https://apimodels.app/api/v1/badge/gpt-6-luna.svg)](https://apimodels.app/models/gpt-6-luna)
+
 [APIMODELS (apimodels.app)](https://apimodels.app) serves 190+ chat, image, video, audio, OCR and SVG models from one API key and one endpoint, paid per use with multi-channel automatic failover. Failed generations are not billed ($0.00).
 
 This package lets you use those models with the [Vercel AI SDK](https://ai-sdk.dev) (version 7 and later):
